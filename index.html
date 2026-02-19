@@ -1,33 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta http-equiv="refresh" content="0">
-<script>
-(function() {
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Redirecting...</title>
 
-  // Propeller macros
-  const zone = new URLSearchParams(window.location.search).get("zoneid") || "0";
-  const browser = new URLSearchParams(window.location.search).get("browser") || "unknown";
-  const device = new URLSearchParams(window.location.search).get("device") || "unknown";
-  const os = new URLSearchParams(window.location.search).get("os") || "unknown";
-  const lang = navigator.language || "na";
-
-  // Build SubID
-  const subid = zone + "_" + browser + "_" + device + "_" + os + "_" + lang;
-
-  // Your Travelpayouts link
-  const base = "https://tp.media/r?marker=325684&trs=451090&p=1922&u=https%3A%2F%2Fviator.com&campaign_id=47";
-
-  const final = base + "&sub_id=" + encodeURIComponent(subid);
-
-  // Ultra fast redirect
-  setTimeout(function(){
-    window.location.replace(final);
-  }, 50);
-
-})();
-</script>
+  <!-- SPEED: preconnect helps a bit -->
+  <link rel="preconnect" href="https://tp.media" crossorigin>
 </head>
 <body></body>
+
+<script>
+(function () {
+  const qs = new URLSearchParams(window.location.search);
+
+  // Capture Propeller data (fallbacks included)
+  const zoneid = qs.get("zoneid") || "0";
+  const country = qs.get("country") || "XX";
+  const device = qs.get("device") || "na";
+  const os = qs.get("os") || "na";
+  const osver = qs.get("osversion") || "na";
+  const browser = qs.get("browser") || "na";
+  const brver = qs.get("browserversion") || "na";
+  const lang = qs.get("lang") || (navigator.language || "na");
+  const campaignid = qs.get("campaignid") || "na";
+  const clickid = qs.get("clickid") || "na";
+
+  // PRO SubID (short but rich)
+  // Tip: keep it concise so reports remain readable
+  const subid =
+    "z" + zoneid +
+    "|c" + country +
+    "|d" + device +
+    "|o" + os + "-" + osver +
+    "|b" + browser + "-" + brver +
+    "|l" + lang +
+    "|cp" + campaignid +
+    "|k" + clickid;
+
+  // ✅ YOUR Travelpayouts (Viator) base link (from your screenshot)
+  const base =
+    "https://tp.media/r?marker=325684&trs=451090&p=1922&u=https%3A%2F%2Fviator.com&campaign_id=47";
+
+  // Final URL with sub_id
+  const finalUrl = base + "&sub_id=" + encodeURIComponent(subid);
+
+  // TURBO redirect (fastest safe)
+  // replace() prevents back button loop
+  window.location.replace(finalUrl);
+})();
+</script>
 </html>
