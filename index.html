@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="refresh" content="0">
+<script>
+(function() {
+
+  // Propeller macros
+  const zone = new URLSearchParams(window.location.search).get("zoneid") || "0";
+  const browser = new URLSearchParams(window.location.search).get("browser") || "unknown";
+  const device = new URLSearchParams(window.location.search).get("device") || "unknown";
+  const os = new URLSearchParams(window.location.search).get("os") || "unknown";
+  const lang = navigator.language || "na";
+
+  // Build SubID
+  const subid = zone + "_" + browser + "_" + device + "_" + os + "_" + lang;
+
+  // Your Travelpayouts link
+  const base = "https://tp.media/r?marker=325684&trs=451090&p=1922&u=https%3A%2F%2Fviator.com&campaign_id=47";
+
+  const final = base + "&sub_id=" + encodeURIComponent(subid);
+
+  // Ultra fast redirect
+  setTimeout(function(){
+    window.location.replace(final);
+  }, 50);
+
+})();
+</script>
+</head>
+<body></body>
+</html>
